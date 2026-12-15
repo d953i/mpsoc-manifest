@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AOSP 17 QPR2 for AMD Zynq UltraScale+ MPSoC boards (ZynqMP): ZCU104.
+
+  aosp-android17-qpr2.xml        AOSP 17 QPR2, every project pinned (build CP4A.261205.010)
+  device/amd                     products, board files, build scripts and patches (aosp-zynqmp-devices)
+  vendor/amd/kernel_common       Google's Android common kernel android17-6.18 (Android 17 accepts only 6.18
+                                 kernels). device/amd/scripts/a17_4_kernel.sh adds the ZynqMP files and patches
+                                 and builds it (ZynqMP drivers built in, not a GKI build).
+  vendor/amd/kernel_prebuilts/*  the kernel's own toolchain pins (rustc + Rust library sources, bindgen, pahole) from
+                                 Google's kernel manifest (main-kernel-2026); clang is AOSP's prebuilts/clang
+  vendor/amd/bootloader/*        FSBL/PMU firmware (embeddedsw), TF-A, U-Boot, all AMD xilinx_v2026.2
+                                 (device/amd/scripts/a17_5_bootfw_zcu104.sh -> BOOT.BIN)
+  vendor/amd/external/aospext,   graphics stack from the GloDroid project (Mesa lima for the Mali-400 MP2):
+    minigbm, glodroid-pinephone  aospext builds meson projects inside AOSP, minigbm at GloDroid's pin, the
+                                 PinePhone port only as the source of GloDroid's patches (applied by
+                                 device/amd/scripts/a17_3_prep_device.sh)
+-->
+<manifest>
+
+  <include name="aosp-android17-qpr2.xml" />
+
+  <remote name="glodroid" fetch="https://github.com/GloDroid/" />
+  <remote name="glodroid-community" fetch="https://github.com/GloDroidCommunity/" />
+  <remote name="xilinx" fetch="https://github.com/Xilinx/" />
+  <remote name="zynqmp-github" fetch="https://github.com/d953i/" />
+
+  <!-- products, board files, scripts, patches -->
+  <project path="device/amd" remote="zynqmp-github" name="aosp-zynqmp-devices" revision="android17-qpr2" />
+
+  <!-- kernel: android17-6.18 head 2026-12-09 (6.18.39) -->
+  <project path="vendor/amd/kernel_common" remote="aosp" name="kernel/common"
+           revision="748ad54e2d529d79d37cb725cd3e12efd9bc74a7" upstream="android17-6.18" clone-depth="1" sync-c="true" />
+  <!-- the kernel's toolchain pins: main-kernel-2026 heads 2026-12-09 -->
+  <project path="vendor/amd/kernel_prebuilts/rust-toolchain" remote="aosp" name="platform/prebuilts/rust-toolchain/linux-x86"
+           revision="844e1621bcf67c25ceae15bdd3ddd698cbe8df7c" upstream="main-kernel-2026" clone-depth="1" sync-c="true" />
+  <project path="vendor/amd/kernel_prebuilts/clang-tools" remote="aosp" name="platform/prebuilts/clang-tools"
+           revision="4155cb466dcd9b53c6f873829c53aa6f905449dd" upstream="main-kernel-2026" clone-depth="1" sync-c="true" />
+  <!-- pahole for the kernel's BTF (Ubuntu 24.04's 1.25 fails on 6.18) -->
+  <project path="vendor/amd/kernel_prebuilts/build-tools" remote="aosp" name="kernel/prebuilts/build-tools"
+           revision="78af2daf5d9d36fc6e1ddb28ee0d7b6516709eb4" upstream="main-kernel-2026" clone-depth="1" sync-c="true" />
+
+  <!-- boot firmware: AMD xilinx_v2026.2 -->
+  <project path="vendor/amd/bootloader/u-boot-xlnx" remote="xilinx" name="u-boot-xlnx.git"
+           revision="refs/tags/xilinx_v2026.2" clone-depth="1" sync-c="true" />
+  <project path="vendor/amd/bootloader/arm-trusted-firmware" remote="xilinx" name="arm-trusted-firmware.git"
+           revision="refs/tags/xilinx_v2026.2" clone-depth="1" sync-c="true" />
+  <project path="vendor/amd/bootloader/embeddedsw" remote="xilinx" name="embeddedsw.git"
+           revision="refs/tags/xilinx_v2026.2" clone-depth="1" sync-c="true" />
+
+  <!-- graphics stack (GloDroid) -->
+  <project path="vendor/amd/external/aospext" remote="glodroid" name="aospext.git"
+           revision="8c3075ffb6005b1c317e69d4da4071dc2403e0f9" sync-c="true" />
+  <project path="vendor/amd/external/minigbm" remote="aosp" name="platform/external/minigbm"
+           revision="93e16b90294c4634d43c4987f194204ac3b80ac8" sync-c="true" />
+  <project path="vendor/amd/external/glodroid-pinephone" remote="glodroid-community" name="pine64-pinephone.git"
+           revision="7d03a42909547f7c775bf75cf59e93aaa93ef40c" sync-c="true" />
+
+</manifest>

@@ -1,12 +1,33 @@
+# AOSP 17 for AMD Zynq UltraScale+ MPSoC (ZynqMP)
 
-Coming soon...
+Repo manifest for Android 17 (AOSP 17 QPR2, build CP4A.261205.010) on AMD ZynqMP boards.
+
+### Supported boards
+* AMD ZCU104 (XCZU7EV-2), product `zcu104`, with or without the PL design `zcu104_vcu` (VCU H.264/HEVC encoder,
+  RGBA->NV12 converter, 8-plane PL display compositor; no PL pins, any stock ZCU104)
 
 <img width="1023" height="576" alt="image" src="https://github.com/user-attachments/assets/22c7d427-0821-4916-aa8c-fa704e3da2e0" />
 
 
 <img width="1021" height="576" alt="image" src="https://github.com/user-attachments/assets/bf29fb78-c863-44fb-93fc-a94037e5049a" />
 
-# Introduction 
+### Manifest files
+| File | What |
+|---|---|
+| `default.xml` | includes `zynqmp-android17-qpr2.xml` |
+| `zynqmp-android17-qpr2.xml` | the release: AOSP + Android common kernel android17-6.18 + AMD boot firmware sources + GloDroid graphics + [aosp-zynqmp-devices](https://github.com/d953i/aosp-zynqmp-devices/tree/android17-qpr2) at `device/amd` |
+| `aosp-android17-qpr2.xml` | AOSP 17 QPR2, every project pinned to the revision the release was built from |
+
+### Get the source
+```
+mkdir -p ~/bin && curl -sSf https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo && chmod a+x ~/bin/repo
+mkdir ~/aosp17_zynqmp && cd ~/aosp17_zynqmp
+~/bin/repo init -u https://github.com/d953i/mpsoc-manifest -b zynqmp-android17-qpr2 --depth=1
+~/bin/repo sync -c -j6 --no-tags --no-clone-bundle
+```
+Then build as described in [device/amd/README.md](https://github.com/d953i/aosp-zynqmp-devices/tree/android17-qpr2#build).
+
+# Earlier releases (Mentor Embedded)
 This is a landing page for Mentor Embedded Android releases for Xilinx Zynq UltraScale+ MPSoC
 
 ## Android 6 Marshmallow

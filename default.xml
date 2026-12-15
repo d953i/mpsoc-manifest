@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Default for `repo init -b zynqmp-android17-qpr2`: the AOSP 17 QPR2 ZynqMP release (zynqmp-android17-qpr2.xml) -->
+<manifest>
+  <include name="zynqmp-android17-qpr2.xml" />
+</manifest>
