@@ -5,6 +5,8 @@ Repo manifest for Android 17 (AOSP 17 QPR2, build CP4A.261205.010) on AMD ZynqMP
 ### Supported boards
 * AMD ZCU104 (XCZU7EV-2), product `zcu104`, with or without the PL design `zcu104_vcu` (VCU H.264/HEVC encoder,
   RGBA->NV12 converter, 8-plane PL display compositor; no PL pins, any stock ZCU104)
+* AMD Kria KV260 Vision AI Starter Kit (K26 SOM), product `kv260`, CPU only (boot firmware in the SOM's QSPI,
+  Android on the microSD card); `kv260_vcu` with the VCU coming soon
 
 <img width="1023" height="576" alt="image" src="https://github.com/user-attachments/assets/22c7d427-0821-4916-aa8c-fa704e3da2e0" />
 
