@@ -15,6 +15,9 @@
     minigbm, glodroid-pinephone  aospext builds meson projects inside AOSP, minigbm at GloDroid's pin, the
                                  PinePhone port only as the source of GloDroid's patches (applied by
                                  device/amd/scripts/a17_3_prep_device.sh)
+  vendor/amd/external/vcu-ctrl-sw  AMD's VCU control software (Allegro DVT, MIT): the VCU decoder's userspace
+                                 (liballegro_decode on the al5d driver's /dev/allegroDecodeIP, zcu104_vcu); master at
+                                 revision d20260909, the same as the al5d driver and the VCU firmware in device/amd
 -->
 <manifest>
 
@@ -55,5 +58,9 @@
            revision="93e16b90294c4634d43c4987f194204ac3b80ac8" sync-c="true" />
   <project path="vendor/amd/external/glodroid-pinephone" remote="glodroid-community" name="pine64-pinephone.git"
            revision="7d03a42909547f7c775bf75cf59e93aaa93ef40c" sync-c="true" />
+
+  <!-- VCU decoder userspace (AMD): master head 2026-10-10, revision d20260909 as the al5d driver and firmware -->
+  <project path="vendor/amd/external/vcu-ctrl-sw" remote="xilinx" name="vcu-ctrl-sw.git"
+           revision="b197ae14f08db10918eb5d80dab363c8ac78dae9" upstream="master" clone-depth="1" sync-c="true" />
 
 </manifest>
