@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  AOSP 17 QPR2 for AMD Zynq UltraScale+ MPSoC boards (ZynqMP): ZCU104.
+  AOSP 17 QPR2 for AMD Zynq UltraScale+ MPSoC boards (ZynqMP): ZCU104, Kria KV260.
 
   aosp-android17-qpr2.xml        AOSP 17 QPR2, every project pinned (build CP4A.261205.010)
   device/amd                     products, board files, build scripts and patches (aosp-zynqmp-devices)
@@ -10,7 +10,7 @@
   vendor/amd/kernel_prebuilts/*  the kernel's own toolchain pins (rustc + Rust library sources, bindgen, pahole) from
                                  Google's kernel manifest (main-kernel-2026); clang is AOSP's prebuilts/clang
   vendor/amd/bootloader/*        FSBL/PMU firmware (embeddedsw), TF-A, U-Boot, all AMD xilinx_v2026.2
-                                 (device/amd/scripts/a17_5_bootfw_zcu104.sh -> BOOT.BIN)
+                                 (device/amd/scripts/a17_5_bootfw.sh -> BOOT.BIN)
   vendor/amd/external/aospext,   graphics stack from the GloDroid project (Mesa lima for the Mali-400 MP2):
     minigbm, glodroid-pinephone  aospext builds meson projects inside AOSP, minigbm at GloDroid's pin, the
                                  PinePhone port only as the source of GloDroid's patches (applied by
@@ -18,6 +18,9 @@
   vendor/amd/external/vcu-ctrl-sw  AMD's VCU control software (Allegro DVT, MIT): the VCU decoder's userspace
                                  (liballegro_decode on the al5d driver's /dev/allegroDecodeIP, zcu104_vcu); master at
                                  revision d20260909, the same as the al5d driver and the VCU firmware in device/amd
+  vendor/amd/external/opencamera Open Camera (Mark Harman, GPL-3.0), release v1.57: camera app of the KV260 with
+                                 the kv260_plc PL design. Android.bp and the ISP panel from
+                                 device/amd/patches/vendor/amd/external/opencamera
 -->
 <manifest>
 
@@ -27,6 +30,7 @@
   <remote name="glodroid-community" fetch="https://github.com/GloDroidCommunity/" />
   <remote name="xilinx" fetch="https://github.com/Xilinx/" />
   <remote name="zynqmp-github" fetch="https://github.com/d953i/" />
+  <remote name="sourceforge" fetch="https://git.code.sf.net/p/" />
 
   <!-- products, board files, scripts, patches -->
   <project path="device/amd" remote="zynqmp-github" name="aosp-zynqmp-devices" revision="android17-qpr2" />
@@ -62,5 +66,9 @@
   <!-- VCU decoder userspace (AMD): master head 2026-10-10, revision d20260909 as the al5d driver and firmware -->
   <project path="vendor/amd/external/vcu-ctrl-sw" remote="xilinx" name="vcu-ctrl-sw.git"
            revision="b197ae14f08db10918eb5d80dab363c8ac78dae9" upstream="master" clone-depth="1" sync-c="true" />
+
+  <!-- Open Camera release v1.57 (2026-12-01) -->
+  <project path="vendor/amd/external/opencamera" remote="sourceforge" name="opencamera/code"
+           revision="9f586f341547e26444860fbbc3bd223ffd9b4796" upstream="refs/tags/v1.57" clone-depth="1" sync-c="true" />
 
 </manifest>
